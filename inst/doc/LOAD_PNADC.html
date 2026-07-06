@@ -48,9 +48,8 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
-html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -61,7 +60,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
 { counter-reset: source-line 0; }
@@ -341,139 +340,140 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 
 
-<p>The <code>load_pnadc</code> function is a wrapper for <a href="https://www.rdocumentation.org/packages/PNADcIBGE/versions/0.7.0/topics/get_pnadc"><em><code>get_pnadc</code></em></a>
+<p>The <code>load_pnadc</code> function is a wrapper for <em><a href="https://www.rdocumentation.org/packages/PNADcIBGE/versions/0.7.0/topics/get_pnadc"><code>get_pnadc</code></a></em>
 from the package <code>PNADcIBGE</code>, with added identification
 algorithms for panel construction. For details on the identification
 algorithms, see <code>vignette(&quot;BUILD_PNADC_PANEL&quot;)</code>.</p>
 <hr />
 <p><strong>Panel Structure:</strong></p>
 <p>The table below shows the first and last quarter
-(<code>ANOtrimestre</code>, e.g. <code>20121</code> = 2012 Q1) covered
+(<code>ANOtrimestre</code>, e.g. <code>20121</code> = 2012 Q1) covered
 by each PNADC rotating panel:</p>
 <table>
 <thead>
 <tr class="header">
 <th align="right">Panel</th>
-<th align="right">Start</th>
-<th align="right">End</th>
+<th>Start</th>
+<th>End</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td align="right">1</td>
-<td align="right">20121</td>
-<td align="right">20124</td>
+<td>20121</td>
+<td>20124</td>
 </tr>
 <tr class="even">
 <td align="right">2</td>
-<td align="right">20121</td>
-<td align="right">20141</td>
+<td>20121</td>
+<td>20141</td>
 </tr>
 <tr class="odd">
 <td align="right">3</td>
-<td align="right">20132</td>
-<td align="right">20152</td>
+<td>20132</td>
+<td>20152</td>
 </tr>
 <tr class="even">
 <td align="right">4</td>
-<td align="right">20143</td>
-<td align="right">20163</td>
+<td>20143</td>
+<td>20163</td>
 </tr>
 <tr class="odd">
 <td align="right">5</td>
-<td align="right">20154</td>
-<td align="right">20174</td>
+<td>20154</td>
+<td>20174</td>
 </tr>
 <tr class="even">
 <td align="right">6</td>
-<td align="right">20171</td>
-<td align="right">20191</td>
+<td>20171</td>
+<td>20191</td>
 </tr>
 <tr class="odd">
 <td align="right">7</td>
-<td align="right">20182</td>
-<td align="right">20202</td>
+<td>20182</td>
+<td>20202</td>
 </tr>
 <tr class="even">
 <td align="right">8</td>
-<td align="right">20193</td>
-<td align="right">20213</td>
+<td>20193</td>
+<td>20213</td>
 </tr>
 <tr class="odd">
 <td align="right">9</td>
-<td align="right">20204</td>
-<td align="right">20224</td>
+<td>20204</td>
+<td>20224</td>
 </tr>
 <tr class="even">
 <td align="right">10</td>
-<td align="right">20221</td>
-<td align="right">20241</td>
+<td>20221</td>
+<td>20241</td>
 </tr>
 <tr class="odd">
 <td align="right">11</td>
-<td align="right">20232</td>
-<td align="right">20252</td>
+<td>20232</td>
+<td>20252</td>
 </tr>
 <tr class="even">
 <td align="right">12</td>
-<td align="right">20243</td>
-<td align="right">20263</td>
+<td>20243</td>
+<td>20263</td>
 </tr>
 <tr class="odd">
 <td align="right">13</td>
-<td align="right">20254</td>
-<td align="right">20274</td>
+<td>20254</td>
+<td>20274</td>
 </tr>
 <tr class="even">
 <td align="right">14</td>
-<td align="right">20271</td>
-<td align="right">20291</td>
+<td>20271</td>
+<td>20291</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <p><strong>Usage:</strong></p>
-<p>Default</p>
+<p>Default:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a></span>
 <span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">load_pnadc</span>(</span>
 <span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>  <span class="at">save_to =</span> <span class="fu">getwd</span>(),</span>
 <span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>  years,</span>
 <span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a>  <span class="at">quarters =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>  <span class="at">panel =</span> <span class="st">&quot;advanced&quot;</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>  <span class="at">panel =</span> <span class="st">&quot;advanced_3&quot;</span>,</span>
 <span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>  <span class="at">raw_data =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>  <span class="at">save_options =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">TRUE</span>),</span>
 <span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>  <span class="at">vars =</span> <span class="cn">NULL</span></span>
 <span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>)</span></code></pre></div>
 <p>To download PNADC data for all quarters of 2022 and 2023, with
-advanced identification, simply run</p>
+advanced fuzzy identification (Stage 3), simply run:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="fu">load_pnadc</span>(</span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>  <span class="at">save_to =</span> <span class="st">&quot;Directory/You/Would/like/to/save/the/files&quot;</span>,</span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>  <span class="at">years =</span> <span class="dv">2022</span><span class="sc">:</span><span class="dv">2023</span></span>
-<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>)</span></code></pre></div>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>  <span class="at">years =</span> <span class="dv">2022</span><span class="sc">:</span><span class="dv">2023</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  <span class="at">panel =</span> <span class="st">&quot;advanced_3&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>)</span></code></pre></div>
 <p>To download PNADC data for all of 2022, but only the first quarter of
-2023, run</p>
+2023, run:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a><span class="fu">load_pnadc</span>(</span>
 <span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="at">save_to =</span> <span class="st">&quot;Directory/You/Would/like/to/save/the/files&quot;</span>,</span>
 <span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="at">years =</span> <span class="dv">2022</span><span class="sc">:</span><span class="dv">2023</span>,</span>
 <span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="at">quarters =</span> <span class="fu">list</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="dv">1</span>)</span>
 <span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>)</span></code></pre></div>
 <p>To download PNADC data without any variables treatment or
-identification (e.g., for all quarters of 2021), run</p>
+identification (e.g., for all quarters of 2021), run:</p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">load_pnadc</span>(</span>
 <span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  <span class="at">save_to =</span> <span class="st">&quot;Directory/You/Would/like/to/save/the/files&quot;</span>,</span>
 <span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  <span class="at">years =</span> <span class="dv">2021</span>,</span>
 <span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  <span class="at">panel =</span> <span class="st">&quot;none&quot;</span>,</span>
 <span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  <span class="at">raw_data =</span> <span class="cn">TRUE</span></span>
 <span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>)</span></code></pre></div>
-<p>To download PNADC data, keep the quarters parquet on disk, and save
-panels as Parquet, run</p>
+<p>To download PNADC data, save quarters on disk, and save panels as
+Parquet, run:</p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a><span class="fu">load_pnadc</span>(</span>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="at">save_to =</span> <span class="st">&quot;Directory/You/Would/like/to/save/the/files&quot;</span>,</span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="at">years =</span> <span class="dv">2022</span>,</span>
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  <span class="at">save_options =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>)</span>
 <span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>)</span></code></pre></div>
-<p>To download PNADC data and save panels as CSV but discard the
-intermediate quarters parquet, run</p>
+<p>To download PNADC data and save panels as RDS but discard the
+quarterly files, run:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">load_pnadc</span>(</span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="at">save_to =</span> <span class="st">&quot;Directory/You/Would/like/to/save/the/files&quot;</span>,</span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">years =</span> <span class="dv">2022</span>,</span>
@@ -482,7 +482,7 @@ intermediate quarters parquet, run</p>
 <p>To download only a specific subset of variables — for example, age
 (<code>V2009</code>) and habitual income (<code>VD4019</code>) —
 alongside the structural columns that <code>PNADcIBGE</code> always
-returns, run</p>
+returns, run:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">load_pnadc</span>(</span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>  <span class="at">save_to =</span> <span class="st">&quot;Directory/You/Would/like/to/save/the/files&quot;</span>,</span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="at">years =</span> <span class="dv">2022</span>,</span>
@@ -506,17 +506,17 @@ microdata columns.</p>
 identification, any columns required by the identification algorithm
 that are absent from <code>vars</code> will be added automatically and a
 warning will tell you which ones were added. For example, when using
-<code>panel = &quot;advanced&quot;</code>, the columns <code>V2007</code>,
+<code>panel = &quot;advanced_3&quot;</code>, the columns <code>V2007</code>,
 <code>V20082</code>, <code>V20081</code>, <code>V2008</code>, and
 <code>V2003</code> must be present. If you omit them from
 <code>vars</code>, the function adds them for you:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># Only V2009 requested, but panel = &quot;advanced&quot; (the default) needs</span></span>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># Only V2009 requested, but panel = &quot;advanced_3&quot; needs</span></span>
 <span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co"># V2007, V20082, V20081, V2008 and V2003 — these are added automatically</span></span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co"># with a warning.</span></span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="fu">load_pnadc</span>(</span>
 <span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>  <span class="at">save_to =</span> <span class="st">&quot;Directory/You/Would/like/to/save/the/files&quot;</span>,</span>
 <span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>  <span class="at">years =</span> <span class="dv">2022</span>,</span>
-<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>  <span class="at">panel =</span> <span class="st">&quot;advanced&quot;</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>  <span class="at">panel =</span> <span class="st">&quot;advanced_3&quot;</span>,</span>
 <span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>  <span class="at">vars =</span> <span class="fu">c</span>(<span class="st">&quot;V2009&quot;</span>, <span class="st">&quot;VD4019&quot;</span>)</span>
 <span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>)</span></code></pre></div>
 <hr />
@@ -532,17 +532,21 @@ consistent quarters across years, or a list of vectors, if quarters are
 different for each year (e.g. <code>list(1:4, 1:2)</code> for four
 quarters in the first year and two in the second).</p></li>
 <li><p><strong>panel</strong>: Which panel algorithm to apply to this
-data. There are three options:</p>
+data. There are five options:</p>
 <ul>
 <li><code>none</code>: No panel is built. If
 <code>raw_data = TRUE</code>, returns the original data. Otherwise,
-creates some extra treated variables. The intermediate quarters parquet
-is always kept when <code>panel = &quot;none&quot;</code>.</li>
-<li><code>basic</code>: Performs basic identification steps for creating
-households and individual identifiers for panel construction</li>
-<li><code>advanced</code>: Performs advanced identification steps for
-creating households and individual identifiers for panel
-construction.</li>
+creates some extra treated variables. Quarterly files are saved
+depending on <code>save_options</code>.</li>
+<li><code>basic</code>: Performs basic identification steps using
+household IDs, sex, and exact dates of birth.</li>
+<li><code>advanced_1</code>: Performs Stage 1 advanced identification,
+imputing missing birth dates using within-household donors.</li>
+<li><code>advanced_2</code>: Performs Stage 2 advanced identification,
+relaxing the year of birth constraint.</li>
+<li><code>advanced_3</code> (Recommended): Performs Stage 3 advanced
+identification, utilizing Graph Theory for fuzzy matching of fragmented
+interviews to account for typographical errors.</li>
 </ul></li>
 <li><p><strong>raw_data</strong>: A command to define if the user would
 like to download the raw or treated data. There are two options:</p>
@@ -553,47 +557,44 @@ come.</li>
 variables.</li>
 </ul></li>
 <li><p><strong>save_options</strong>: A logical vector of length 2
-controlling file saving behaviour:</p>
+controlling file saving behavior:</p>
 <ul>
-<li><code>c(TRUE, TRUE)</code> (default): keeps the intermediate
-quarters parquet after panel is built; saves panel files as
-<code>.csv</code>.</li>
-<li><code>c(FALSE, TRUE)</code>: deletes the quarters parquet after use;
-saves panel files as <code>.csv</code>.</li>
-<li><code>c(TRUE, FALSE)</code>: keeps the quarters parquet; saves panel
-files as a <code>.parquet</code> dataset.</li>
-<li><code>c(FALSE, FALSE)</code>: deletes the quarters parquet after
-use; saves panel files as a <code>.parquet</code> dataset.</li>
+<li><code>c(TRUE, TRUE)</code> (default): saves quarterly and panel
+files as <code>.rds</code>.</li>
+<li><code>c(FALSE, TRUE)</code>: does not save quarterly files; saves
+panel files as <code>.rds</code>.</li>
+<li><code>c(TRUE, FALSE)</code>: saves quarterly and panel files as
+<code>.parquet</code> datasets.</li>
+<li><code>c(FALSE, FALSE)</code>: does not save quarterly files; saves
+panel files as a <code>.parquet</code> dataset.</li>
 </ul></li>
 <li><p><strong>vars</strong>: A character vector of additional variable
 names to download, following the same convention as <code>vars</code> in
 <code>PNADcIBGE::get_pnadc()</code>. Use <code>NULL</code> (the default)
 to download all available microdata columns. See the note above
 regarding the ~210 structural columns that are always returned by
-<code>PNADcIBGE::get_pnadc()</code> regardless of this
-argument.</p></li>
+<code>PNADcIBGE::get_pnadc()</code> regardless of this argument</p></li>
 </ol>
 <hr />
 <p><strong>Details:</strong></p>
 <p>The function performs the following steps:</p>
 <ol style="list-style-type: decimal">
-<li><p>Loop over years and quarters using
-<code>PNADcIBGE::get_pnadc</code> to download the data. All quarters are
-collected in memory and saved together into a single
-<code>pnadc_quarters.parquet</code> file in
-<code>save_to</code>.</p></li>
-<li><p>Split the data into panels by the panel variable
-<code>V1014</code>. Data from each panel is saved depending on
-<code>save_options</code>.</p></li>
-<li><p>Read each panel file and apply the identification algorithms
-defined in <code>build_pnadc_panel</code>.</p></li>
-<li><p>If <code>save_options[1] = FALSE</code>, the intermediate
-quarters parquet is deleted after the panels are built.</p></li>
+<li>Loop over years and quarters using <code>PNADcIBGE::get_pnadc</code>
+to download the data. All quarters are collected in memory and saved
+depending on <code>save_options</code>.</li>
+<li>Split the data into panels by the panel variable
+<code>V1014</code>.</li>
+<li>Apply the identification algorithms defined in
+<code>build_pnadc_panel</code>.</li>
+<li>Save the panel files as <code>.rds</code> or <code>.parquet</code>,
+depending on <code>save_options</code>.</li>
 </ol>
 <ul>
-<li>The identification algorithms in <code>build_pnadc_panel</code> are
-drawn from Ribas, Rafael Perez, and Sergei Suarez Dillon Soares (2008):
-“Sobre o painel da Pesquisa Mensal de Emprego (PME) do IBGE”.</li>
+<li>The base identification logic in <code>build_pnadc_panel</code> was
+originally drawn from Ribas, Rafael Perez, and Sergei Suarez Dillon
+Soares (2008): “Sobre o painel da Pesquisa Mensal de Emprego (PME) do
+IBGE”, with extensive modernizations, missing-data imputation, and
+graph-based fuzzy matching introduced by the Data Zoom team.</li>
 </ul>
 <hr />
 

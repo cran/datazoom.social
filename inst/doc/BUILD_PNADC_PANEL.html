@@ -48,9 +48,8 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
-html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -61,7 +60,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
 { counter-reset: source-line 0; }
@@ -343,28 +342,35 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 
 <hr />
 <p><strong>Usage:</strong></p>
-<p>Basic Panel</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a></span>
-<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a>panel_data <span class="ot">&lt;-</span> <span class="fu">build_pnadc_panel</span>(<span class="at">dat =</span> pnad_sample, <span class="at">panel =</span> <span class="st">&quot;basic&quot;</span>)</span></code></pre></div>
-<p>Advanced Panel</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a></span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>panel_data <span class="ot">&lt;-</span> <span class="fu">build_pnadc_panel</span>(<span class="at">dat =</span> pnad_sample, <span class="at">panel =</span> <span class="st">&quot;advanced&quot;</span>)</span></code></pre></div>
+<p>Basic Panel:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>panel_data <span class="ot">&lt;-</span> <span class="fu">build_pnadc_panel</span>(<span class="at">dat =</span> pnad_sample, <span class="at">panel =</span> <span class="st">&quot;basic&quot;</span>)</span></code></pre></div>
+<p>Advanced Panel (Stages 1, 2, or 3):</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="co"># Stage 1: Exact matching with donated birth dates</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>panel_data <span class="ot">&lt;-</span> <span class="fu">build_pnadc_panel</span>(<span class="at">dat =</span> pnad_sample, <span class="at">panel =</span> <span class="st">&quot;advanced_1&quot;</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co"># Stage 2: Relaxed matching constraints</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>panel_data <span class="ot">&lt;-</span> <span class="fu">build_pnadc_panel</span>(<span class="at">dat =</span> pnad_sample, <span class="at">panel =</span> <span class="st">&quot;advanced_2&quot;</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a><span class="co"># Stage 3: Fuzzy matching using Graph Theory (Recommended)</span></span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>panel_data <span class="ot">&lt;-</span> <span class="fu">build_pnadc_panel</span>(<span class="at">dat =</span> pnad_sample, <span class="at">panel =</span> <span class="st">&quot;advanced_3&quot;</span>)</span></code></pre></div>
 <hr />
 <p><strong>Description</strong></p>
 <p>Our <code>load_pnadc</code> function uses the internal function
 <code>build_pnadc_panel</code> to identify households and individuals
-across quarters. The method used for the identification is based on the
-paper of Ribas, Rafael Perez, and Sergei Suarez Dillon Soares (2008):
-“Sobre o painel da Pesquisa Mensal de Emprego (PME) do IBGE”.</p>
+across quarters. The base method used for the identification draws from
+the paper of Ribas, Rafael Perez, and Sergei Suarez Dillon Soares
+(2008): “Sobre o painel da Pesquisa Mensal de Emprego (PME) do IBGE”,
+with modernizations implemented by the Data Zoom team to handle missing
+data and typographical errors.</p>
 <hr />
 <div id="basic-identification" class="section level2">
 <h2>Basic Identification</h2>
 <p>The household identifier – stored as <code>id_dom</code> – combines
 the variables:</p>
 <ul>
-<li><p><code>UPA</code> – Primary Sampling Unit - PSU;</p></li>
-<li><p><code>V1008</code> – Household;</p></li>
-<li><p><code>V1014</code> – Panel Number;</p></li>
+<li><code>UPA</code> – Primary Sampling Unit - PSU;</li>
+<li><code>V1008</code> – Household;</li>
+<li><code>V1014</code> – Panel Number;</li>
 </ul>
 <p>In order to create a unique number for every combination of those
 variables.</p>
@@ -372,74 +378,121 @@ variables.</p>
 <p>The basic individual identifier – stored as <code>id_ind</code> –
 combines the household id with:</p>
 <ul>
-<li><p><code>V2007</code> – Sex;</p></li>
-<li><p>Date of Birth – [<code>V20082</code> (year), <code>V20081</code>
-(month), <code>V2008</code> (day)];</p></li>
+<li><code>V2007</code> – Sex;</li>
+<li>Date of Birth – [<code>V20082</code> (year), <code>V20081</code>
+(month), <code>V2008</code> (day)];</li>
 </ul>
-<p>In order to create an unique number for every combination of those
+<p>In order to create a unique number for every combination of those
 variables.</p>
 <hr />
 </div>
 <div id="advanced-identification" class="section level2">
 <h2>Advanced Identification</h2>
-<p>The advanced identifier is saved as <code>id_rs</code>. On
-individuals who were not matched on all interviews, we relax some
-assumptions to increase matching power. Under the assumption that the
-date of birth is often misreported, we take individuals who are
-either:</p>
-<ol style="list-style-type: decimal">
-<li><p>Head of the household or their partner</p></li>
-<li><p>Child of the head of the household, 25 or older</p></li>
-</ol>
-<p>For these observations, we run the basic identification again, but
-allowing the year of birth to be wrong. We also include the order
-number.</p>
+<p>On individuals who were not matched across all interviews using the
+basic method, we apply a progressive multi-stage algorithm to increase
+matching power without compromising uniqueness.</p>
+<ul>
+<li><strong>Stage 1 (<code>advanced_1</code>):</strong> We reproduce the
+birth date donation method (Osório, 2019). It estimates and imputes
+missing birth dates (day, month, and year) by matching individuals with
+donors from different interviews within the same household based on sex,
+acceptable household condition changes, and estimated age. The
+identifier is stored as <code>id_rs1</code>.</li>
+<li><strong>Stage 2 (<code>advanced_2</code>):</strong> For individuals
+not completely matched in Stage 1, we relax the year of birth constraint
+(assuming it is often misreported) and match individuals based on
+Household ID, Month, and Day of birth. The identifier is stored as
+<code>id_rs2</code>.</li>
+<li><strong>Stage 3 (<code>advanced_3</code>):</strong> Applies a
+rigorous Fuzzy Matching algorithm using Graph Theory (via the
+<code>igraph</code> package). Targeting candidates with fragmented
+interviews, it evaluates pairwise combinations within the same
+household. It tolerates small typographical errors (up to 4 days
+difference in the day of birth, 2 months in the month of birth) and
+dynamically adjusts the acceptable year-of-birth difference based on the
+individual’s reported age. The final identifier is stored as
+<code>id_rs3</code>.</li>
+</ul>
 </div>
-<div id="attrition" class="section level2">
-<h2>Attrition</h2>
-<p>The tables below show the levels of attrition obtained using the
-basic and advanced identification algorithms, and compares them to the
-attrition levels obtained in the Stata <code>datazoom_social</code>
-package.</p>
-<table>
-<caption>Attrition for Panel 2</caption>
+<div id="identification-rates" class="section level2">
+<h2>Identification Rates</h2>
+<p>The table below shows the average unconditional tracking rates (base
+line) obtained using the basic and advanced identification algorithms
+across multiple panels.</p>
+<p><em>Note: Following the Data Zoom methodological guidelines, we
+reserve the term <strong>Attrition</strong> strictly for the dropout of
+households. When referring to individuals (people), we use the term
+<strong>Identification Rate</strong>. Wave 1 represents the pure initial
+identification rate (data lost exclusively due to the inability to
+construct a valid identifier or household grouping constraints). The
+subsequent waves (2 to 5) represent the cumulative loss of tracked data
+over time.</em></p>
+<table style="width:100%;">
+<colgroup>
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+<col width="16%" />
+</colgroup>
 <thead>
 <tr class="header">
-<th align="right">Interview</th>
-<th align="right">Percentage found (R)</th>
-<th align="right">Percentage found (Stata)</th>
+<th align="center">Interview (Wave)</th>
+<th align="center">Basic Rate (%)</th>
+<th align="center">Adv 1 Rate (%)</th>
+<th align="center">Adv 2 Rate (%)</th>
+<th align="center">Adv 3 Rate (%)</th>
+<th align="center">Difference (Adv 3 - Basic)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="right">1</td>
-<td align="right">100.0</td>
-<td align="right">100.0</td>
+<td align="center">1</td>
+<td align="center">93.82378</td>
+<td align="center">95.82954</td>
+<td align="center">96.40170</td>
+<td align="center">96.39606</td>
+<td align="center">+ 2.57228 p.p.</td>
 </tr>
 <tr class="even">
-<td align="right">2</td>
-<td align="right">86.2</td>
-<td align="right">85.7</td>
+<td align="center">2</td>
+<td align="center">81.63945</td>
+<td align="center">84.52960</td>
+<td align="center">85.32100</td>
+<td align="center">85.63223</td>
+<td align="center">+ 3.99278 p.p.</td>
 </tr>
 <tr class="odd">
-<td align="right">3</td>
-<td align="right">78.5</td>
-<td align="right">77.5</td>
+<td align="center">3</td>
+<td align="center">75.58231</td>
+<td align="center">78.90345</td>
+<td align="center">79.87407</td>
+<td align="center">80.37762</td>
+<td align="center">+ 4.79531 p.p.</td>
 </tr>
 <tr class="even">
-<td align="right">4</td>
-<td align="right">73.2</td>
-<td align="right">71.6</td>
+<td align="center">4</td>
+<td align="center">71.13217</td>
+<td align="center">74.66729</td>
+<td align="center">75.75082</td>
+<td align="center">76.39818</td>
+<td align="center">+ 5.26601 p.p.</td>
 </tr>
 <tr class="odd">
-<td align="right">5</td>
-<td align="right">69.1</td>
-<td align="right">66.8</td>
+<td align="center">5</td>
+<td align="center">67.56865</td>
+<td align="center">71.18041</td>
+<td align="center">72.31560</td>
+<td align="center">73.06694</td>
+<td align="center">+ 5.49829 p.p.</td>
 </tr>
 </tbody>
 </table>
-<p>Each cell is the percentage of PNADC observations that are identified
-by the advanced algorithm in each interview.</p>
+<p>Each cell in the rate columns represents the percentage of raw PNADC
+individual observations successfully identified and tracked in that
+specific interview, using the total number of raw lines from Wave 1 as
+the universal denominator.</p>
 </div>
 
 

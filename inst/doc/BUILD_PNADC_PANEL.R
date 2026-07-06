@@ -6,24 +6,19 @@ knitr::opts_chunk$set(
 
 library(datazoom.social)
 
-## ----eval=TRUE----------------------------------------------------------------
 
-panel_data <- build_pnadc_panel(dat = pnad_sample, panel = "basic")
+## ----eval=FALSE---------------------------------------------------------------
+# panel_data <- build_pnadc_panel(dat = pnad_sample, panel = "basic")
+# 
 
-
-## ----eval=TRUE----------------------------------------------------------------
-
-panel_data <- build_pnadc_panel(dat = pnad_sample, panel = "advanced")
-
-
-## ----echo = FALSE-------------------------------------------------------------
-knitr::kable(
-  datazoom.social:::atrito,
-  col.names = c(
-    "Interview",
-    "Percentage found (R)",
-    "Percentage found (Stata)"
-  ),
-  caption = "Attrition for Panel 2"
-)
+## ----eval=FALSE---------------------------------------------------------------
+# # Stage 1: Exact matching with donated birth dates
+# panel_data <- build_pnadc_panel(dat = pnad_sample, panel = "advanced_1")
+# 
+# # Stage 2: Relaxed matching constraints
+# panel_data <- build_pnadc_panel(dat = pnad_sample, panel = "advanced_2")
+# 
+# # Stage 3: Fuzzy matching using Graph Theory (Recommended)
+# panel_data <- build_pnadc_panel(dat = pnad_sample, panel = "advanced_3")
+# 
 

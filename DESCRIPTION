@@ -1,6 +1,6 @@
 Package: datazoom.social
 Title: Simplify Access to Brazilian Social Data
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: c(
     person("Laura", "Tavares Regadas", , "lauratregadas@gmail.com", role = c("aut", "cre")),
     person("DataZoom (PUC-Rio)", , , "datazoom@econ.puc-rio.br", role = "fnd"),
@@ -19,17 +19,17 @@ Description: Provides tools for downloading and processing microdata from
     for linking individuals across survey waves.
 License: MIT + file LICENSE
 URL: https://datazoom.com.br/en/
-Imports: arrow, data.table, dplyr, magrittr, PNADcIBGE, purrr, readr,
-        rlang, stringr, tidyr
+Imports: arrow, dplyr, igraph, magrittr, PNADcIBGE, purrr, rlang,
+        stringr, tidyr
 Encoding: UTF-8
-RoxygenNote: 7.3.3
 Suggests: knitr, rmarkdown
 VignetteBuilder: knitr
 Depends: R (>= 4.1.0)
 BugReports: https://github.com/datazoompuc/datazoom.social/issues
 LazyData: true
+Config/roxygen2/version: 8.0.0
 NeedsCompilation: no
-Packaged: 2026-05-04 14:18:36 UTC; Bernardo
+Packaged: 2026-07-06 04:16:10 UTC; luanalaport
 Author: Laura Tavares Regadas [aut, cre],
   DataZoom (PUC-Rio) [fnd],
   Igor Rigolon Veiga [aut],
@@ -41,4 +41,4 @@ Author: Laura Tavares Regadas [aut, cre],
   Bernardo Sieira [aut]
 Maintainer: Laura Tavares Regadas <lauratregadas@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-05-07 16:01:37 UTC
+Date/Publication: 2026-07-06 15:40:02 UTC
